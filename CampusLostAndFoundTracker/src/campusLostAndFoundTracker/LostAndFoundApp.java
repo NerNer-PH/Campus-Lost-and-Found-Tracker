@@ -956,7 +956,7 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         }
         if (!isValidDate(date)) {
 
-            JOptionPane.showMessageDialog(this, "Invalid date. Use MM-DD-YYYY (e.g. 11-02-2026) | Note: Input only Date Before.", "Invalid Date", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Invalid date. Use MM-DD-YYYY (e.g. 11-02-2026) | Note: Input only Date Today or Before.", "Invalid Date", JOptionPane.WARNING_MESSAGE);
             return;
 
         }
