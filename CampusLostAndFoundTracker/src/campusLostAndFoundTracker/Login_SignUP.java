@@ -4,6 +4,11 @@
  */
 package campusLostAndFoundTracker;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.util.Scanner;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Lenovo
@@ -15,8 +20,16 @@ public class Login_SignUP extends javax.swing.JFrame {
     /**
      * Creates new form Login_SignUP
      */
+    private static final String DB_FILE = "database.txt";
+
     public Login_SignUP() {
         initComponents();
+
+        showCard("card2");
+    }
+
+    private void showCard(String name) {
+        ((java.awt.CardLayout) parentPanel.getLayout()).show(parentPanel, name);
     }
 
     /**
@@ -29,31 +42,6 @@ public class Login_SignUP extends javax.swing.JFrame {
     private void initComponents() {
 
         parentPanel = new javax.swing.JPanel();
-        Login = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
-        jPanel13 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
-        jPanel7 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jPanel8 = new javax.swing.JPanel();
-        jPanel9 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jPanel11 = new javax.swing.JPanel();
-        jPanel10 = new javax.swing.JPanel();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jPanel12 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jPanel28 = new javax.swing.JPanel();
-        jPanel29 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
         SignUp = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jPanel32 = new javax.swing.JPanel();
@@ -65,18 +53,18 @@ public class Login_SignUP extends javax.swing.JFrame {
         jPanel37 = new javax.swing.JPanel();
         jPanel38 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        txtUsername_signup = new javax.swing.JTextField();
         jPanel39 = new javax.swing.JPanel();
         jPanel40 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
-        jTextField6 = new javax.swing.JTextField();
+        txtPassword_signup = new javax.swing.JPasswordField();
         jPanel47 = new javax.swing.JPanel();
         jPanel46 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
-        jTextField7 = new javax.swing.JTextField();
+        txtConfirmPassword_signup = new javax.swing.JPasswordField();
         jPanel41 = new javax.swing.JPanel();
         jPanel42 = new javax.swing.JPanel();
-        jCheckBox3 = new javax.swing.JCheckBox();
+        checkbox_signup = new javax.swing.JCheckBox();
         jPanel43 = new javax.swing.JPanel();
         jButton3 = new javax.swing.JButton();
         jPanel44 = new javax.swing.JPanel();
@@ -84,12 +72,297 @@ public class Login_SignUP extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jButton4 = new javax.swing.JButton();
         jPanel17 = new javax.swing.JPanel();
+        Login = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        jPanel4 = new javax.swing.JPanel();
+        jPanel13 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        txtUsername_login = new javax.swing.JTextField();
+        jPanel8 = new javax.swing.JPanel();
+        jPanel9 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        txtPassword_login = new javax.swing.JPasswordField();
+        jPanel11 = new javax.swing.JPanel();
+        jPanel10 = new javax.swing.JPanel();
+        CheckBox_login = new javax.swing.JCheckBox();
+        jPanel12 = new javax.swing.JPanel();
+        jButton1 = new javax.swing.JButton();
+        jPanel28 = new javax.swing.JPanel();
+        jPanel29 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        jPanel2 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
 
         parentPanel.setBackground(new java.awt.Color(255, 255, 255));
         parentPanel.setLayout(new java.awt.CardLayout());
+
+        SignUp.setAlignmentX(0.0F);
+        SignUp.setAlignmentY(0.0F);
+        SignUp.setLayout(new java.awt.BorderLayout());
+
+        jScrollPane2.setBorder(null);
+        jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+        jScrollPane2.setAlignmentX(0.0F);
+        jScrollPane2.setAlignmentY(0.0F);
+        jScrollPane2.setPreferredSize(new java.awt.Dimension(400, 500));
+
+        jPanel32.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel32.setPreferredSize(new java.awt.Dimension(400, 575));
+        jPanel32.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
+
+        jPanel34.setOpaque(false);
+        jPanel34.setPreferredSize(new java.awt.Dimension(350, 50));
+
+        javax.swing.GroupLayout jPanel34Layout = new javax.swing.GroupLayout(jPanel34);
+        jPanel34.setLayout(jPanel34Layout);
+        jPanel34Layout.setHorizontalGroup(
+            jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 350, Short.MAX_VALUE)
+        );
+        jPanel34Layout.setVerticalGroup(
+            jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 50, Short.MAX_VALUE)
+        );
+
+        jPanel32.add(jPanel34);
+
+        jPanel35.setOpaque(false);
+        jPanel35.setPreferredSize(new java.awt.Dimension(350, 30));
+        jPanel35.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel9.setText("SIGN UP");
+        jLabel9.setToolTipText("");
+        jPanel35.add(jLabel9);
+
+        jPanel32.add(jPanel35);
+
+        jPanel36.setOpaque(false);
+        jPanel36.setPreferredSize(new java.awt.Dimension(350, 20));
+        jPanel36.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
+
+        jLabel10.setForeground(new java.awt.Color(153, 153, 153));
+        jLabel10.setText(" Welcome! Please enter your  sign-up details.");
+        jLabel10.setToolTipText("");
+        jPanel36.add(jLabel10);
+
+        jPanel32.add(jPanel36);
+
+        jPanel37.setOpaque(false);
+        jPanel37.setPreferredSize(new java.awt.Dimension(350, 30));
+
+        javax.swing.GroupLayout jPanel37Layout = new javax.swing.GroupLayout(jPanel37);
+        jPanel37.setLayout(jPanel37Layout);
+        jPanel37Layout.setHorizontalGroup(
+            jPanel37Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 350, Short.MAX_VALUE)
+        );
+        jPanel37Layout.setVerticalGroup(
+            jPanel37Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 30, Short.MAX_VALUE)
+        );
+
+        jPanel32.add(jPanel37);
+
+        jPanel38.setOpaque(false);
+        jPanel38.setPreferredSize(new java.awt.Dimension(350, 60));
+        jPanel38.setLayout(new java.awt.BorderLayout());
+
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel11.setText("Username");
+        jPanel38.add(jLabel11, java.awt.BorderLayout.NORTH);
+
+        txtUsername_signup.setBackground(new java.awt.Color(204, 204, 204));
+        txtUsername_signup.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel38.add(txtUsername_signup, java.awt.BorderLayout.CENTER);
+
+        jPanel32.add(jPanel38);
+
+        jPanel39.setOpaque(false);
+        jPanel39.setPreferredSize(new java.awt.Dimension(350, 20));
+
+        javax.swing.GroupLayout jPanel39Layout = new javax.swing.GroupLayout(jPanel39);
+        jPanel39.setLayout(jPanel39Layout);
+        jPanel39Layout.setHorizontalGroup(
+            jPanel39Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 350, Short.MAX_VALUE)
+        );
+        jPanel39Layout.setVerticalGroup(
+            jPanel39Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 20, Short.MAX_VALUE)
+        );
+
+        jPanel32.add(jPanel39);
+
+        jPanel40.setOpaque(false);
+        jPanel40.setPreferredSize(new java.awt.Dimension(350, 60));
+        jPanel40.setLayout(new java.awt.BorderLayout());
+
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel12.setText("Password");
+        jPanel40.add(jLabel12, java.awt.BorderLayout.NORTH);
+
+        txtPassword_signup.setBackground(new java.awt.Color(204, 204, 204));
+        txtPassword_signup.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel40.add(txtPassword_signup, java.awt.BorderLayout.CENTER);
+
+        jPanel32.add(jPanel40);
+
+        jPanel47.setOpaque(false);
+        jPanel47.setPreferredSize(new java.awt.Dimension(350, 20));
+
+        javax.swing.GroupLayout jPanel47Layout = new javax.swing.GroupLayout(jPanel47);
+        jPanel47.setLayout(jPanel47Layout);
+        jPanel47Layout.setHorizontalGroup(
+            jPanel47Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 350, Short.MAX_VALUE)
+        );
+        jPanel47Layout.setVerticalGroup(
+            jPanel47Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 20, Short.MAX_VALUE)
+        );
+
+        jPanel32.add(jPanel47);
+
+        jPanel46.setOpaque(false);
+        jPanel46.setPreferredSize(new java.awt.Dimension(350, 60));
+        jPanel46.setLayout(new java.awt.BorderLayout());
+
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel13.setText("Confirm Password");
+        jPanel46.add(jLabel13, java.awt.BorderLayout.NORTH);
+
+        txtConfirmPassword_signup.setBackground(new java.awt.Color(204, 204, 204));
+        txtConfirmPassword_signup.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel46.add(txtConfirmPassword_signup, java.awt.BorderLayout.CENTER);
+
+        jPanel32.add(jPanel46);
+
+        jPanel41.setOpaque(false);
+        jPanel41.setPreferredSize(new java.awt.Dimension(350, 20));
+
+        javax.swing.GroupLayout jPanel41Layout = new javax.swing.GroupLayout(jPanel41);
+        jPanel41.setLayout(jPanel41Layout);
+        jPanel41Layout.setHorizontalGroup(
+            jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 350, Short.MAX_VALUE)
+        );
+        jPanel41Layout.setVerticalGroup(
+            jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 20, Short.MAX_VALUE)
+        );
+
+        jPanel32.add(jPanel41);
+
+        jPanel42.setOpaque(false);
+        jPanel42.setPreferredSize(new java.awt.Dimension(350, 50));
+        jPanel42.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        checkbox_signup.setBackground(new java.awt.Color(255, 255, 255));
+        checkbox_signup.setForeground(new java.awt.Color(102, 102, 102));
+        checkbox_signup.setText("Show password");
+        checkbox_signup.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                checkbox_signupActionPerformed(evt);
+            }
+        });
+        jPanel42.add(checkbox_signup);
+
+        jPanel32.add(jPanel42);
+
+        jPanel43.setOpaque(false);
+        jPanel43.setPreferredSize(new java.awt.Dimension(350, 40));
+        jPanel43.setLayout(new java.awt.BorderLayout());
+
+        jButton3.setBackground(new java.awt.Color(14, 38, 76));
+        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jButton3.setText("SIGN UP");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
+        jPanel43.add(jButton3, java.awt.BorderLayout.CENTER);
+
+        jPanel32.add(jPanel43);
+
+        jPanel44.setOpaque(false);
+        jPanel44.setPreferredSize(new java.awt.Dimension(350, 20));
+
+        javax.swing.GroupLayout jPanel44Layout = new javax.swing.GroupLayout(jPanel44);
+        jPanel44.setLayout(jPanel44Layout);
+        jPanel44Layout.setHorizontalGroup(
+            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 350, Short.MAX_VALUE)
+        );
+        jPanel44Layout.setVerticalGroup(
+            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 20, Short.MAX_VALUE)
+        );
+
+        jPanel32.add(jPanel44);
+
+        jPanel30.setOpaque(false);
+        jPanel30.setPreferredSize(new java.awt.Dimension(350, 50));
+        jPanel30.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 3, 5));
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setText("Already have an account?");
+        jPanel30.add(jLabel6);
+
+        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton4.setForeground(new java.awt.Color(0, 0, 0));
+        jButton4.setText("Login");
+        jButton4.setAlignmentY(0.0F);
+        jButton4.setBorder(null);
+        jButton4.setContentAreaFilled(false);
+        jButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jButton4.setIconTextGap(0);
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+        jPanel30.add(jButton4);
+
+        jPanel32.add(jPanel30);
+
+        jScrollPane2.setViewportView(jPanel32);
+
+        SignUp.add(jScrollPane2, java.awt.BorderLayout.EAST);
+
+        jPanel17.setBackground(new java.awt.Color(14, 38, 76));
+
+        javax.swing.GroupLayout jPanel17Layout = new javax.swing.GroupLayout(jPanel17);
+        jPanel17.setLayout(jPanel17Layout);
+        jPanel17Layout.setHorizontalGroup(
+            jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        jPanel17Layout.setVerticalGroup(
+            jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 554, Short.MAX_VALUE)
+        );
+
+        SignUp.add(jPanel17, java.awt.BorderLayout.WEST);
+
+        parentPanel.add(SignUp, "card3");
 
         Login.setLayout(new java.awt.BorderLayout());
 
@@ -161,9 +434,9 @@ public class Login_SignUP extends javax.swing.JFrame {
         jLabel2.setText("Username");
         jPanel7.add(jLabel2, java.awt.BorderLayout.NORTH);
 
-        jTextField1.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField1.setForeground(new java.awt.Color(0, 0, 0));
-        jPanel7.add(jTextField1, java.awt.BorderLayout.CENTER);
+        txtUsername_login.setBackground(new java.awt.Color(204, 204, 204));
+        txtUsername_login.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel7.add(txtUsername_login, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel7);
 
@@ -192,9 +465,9 @@ public class Login_SignUP extends javax.swing.JFrame {
         jLabel3.setText("Password");
         jPanel9.add(jLabel3, java.awt.BorderLayout.NORTH);
 
-        jTextField2.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField2.setForeground(new java.awt.Color(0, 0, 0));
-        jPanel9.add(jTextField2, java.awt.BorderLayout.CENTER);
+        txtPassword_login.setBackground(new java.awt.Color(204, 204, 204));
+        txtPassword_login.setForeground(new java.awt.Color(0, 0, 0));
+        jPanel9.add(txtPassword_login, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(jPanel9);
 
@@ -218,10 +491,15 @@ public class Login_SignUP extends javax.swing.JFrame {
         jPanel10.setPreferredSize(new java.awt.Dimension(350, 50));
         jPanel10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
-        jCheckBox1.setBackground(new java.awt.Color(255, 255, 255));
-        jCheckBox1.setForeground(new java.awt.Color(102, 102, 102));
-        jCheckBox1.setText("Show password");
-        jPanel10.add(jCheckBox1);
+        CheckBox_login.setBackground(new java.awt.Color(255, 255, 255));
+        CheckBox_login.setForeground(new java.awt.Color(102, 102, 102));
+        CheckBox_login.setText("Show password");
+        CheckBox_login.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CheckBox_loginActionPerformed(evt);
+            }
+        });
+        jPanel10.add(CheckBox_login);
 
         jPanel3.add(jPanel10);
 
@@ -304,261 +582,6 @@ public class Login_SignUP extends javax.swing.JFrame {
 
         parentPanel.add(Login, "card2");
 
-        SignUp.setAlignmentX(0.0F);
-        SignUp.setAlignmentY(0.0F);
-        SignUp.setLayout(new java.awt.BorderLayout());
-
-        jScrollPane2.setBorder(null);
-        jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-        jScrollPane2.setAlignmentX(0.0F);
-        jScrollPane2.setAlignmentY(0.0F);
-        jScrollPane2.setPreferredSize(new java.awt.Dimension(400, 500));
-
-        jPanel32.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel32.setPreferredSize(new java.awt.Dimension(400, 575));
-        jPanel32.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
-
-        jPanel34.setOpaque(false);
-        jPanel34.setPreferredSize(new java.awt.Dimension(350, 50));
-
-        javax.swing.GroupLayout jPanel34Layout = new javax.swing.GroupLayout(jPanel34);
-        jPanel34.setLayout(jPanel34Layout);
-        jPanel34Layout.setHorizontalGroup(
-            jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 350, Short.MAX_VALUE)
-        );
-        jPanel34Layout.setVerticalGroup(
-            jPanel34Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 50, Short.MAX_VALUE)
-        );
-
-        jPanel32.add(jPanel34);
-
-        jPanel35.setOpaque(false);
-        jPanel35.setPreferredSize(new java.awt.Dimension(350, 30));
-        jPanel35.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
-
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel9.setText("SIGN UP");
-        jLabel9.setToolTipText("");
-        jPanel35.add(jLabel9);
-
-        jPanel32.add(jPanel35);
-
-        jPanel36.setOpaque(false);
-        jPanel36.setPreferredSize(new java.awt.Dimension(350, 20));
-        jPanel36.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
-
-        jLabel10.setForeground(new java.awt.Color(153, 153, 153));
-        jLabel10.setText(" Welcome! Please enter your  sign-up details.");
-        jLabel10.setToolTipText("");
-        jPanel36.add(jLabel10);
-
-        jPanel32.add(jPanel36);
-
-        jPanel37.setOpaque(false);
-        jPanel37.setPreferredSize(new java.awt.Dimension(350, 30));
-
-        javax.swing.GroupLayout jPanel37Layout = new javax.swing.GroupLayout(jPanel37);
-        jPanel37.setLayout(jPanel37Layout);
-        jPanel37Layout.setHorizontalGroup(
-            jPanel37Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 350, Short.MAX_VALUE)
-        );
-        jPanel37Layout.setVerticalGroup(
-            jPanel37Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 30, Short.MAX_VALUE)
-        );
-
-        jPanel32.add(jPanel37);
-
-        jPanel38.setOpaque(false);
-        jPanel38.setPreferredSize(new java.awt.Dimension(350, 60));
-        jPanel38.setLayout(new java.awt.BorderLayout());
-
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel11.setText("Username");
-        jPanel38.add(jLabel11, java.awt.BorderLayout.NORTH);
-
-        jTextField5.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField5.setForeground(new java.awt.Color(0, 0, 0));
-        jPanel38.add(jTextField5, java.awt.BorderLayout.CENTER);
-
-        jPanel32.add(jPanel38);
-
-        jPanel39.setOpaque(false);
-        jPanel39.setPreferredSize(new java.awt.Dimension(350, 20));
-
-        javax.swing.GroupLayout jPanel39Layout = new javax.swing.GroupLayout(jPanel39);
-        jPanel39.setLayout(jPanel39Layout);
-        jPanel39Layout.setHorizontalGroup(
-            jPanel39Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 350, Short.MAX_VALUE)
-        );
-        jPanel39Layout.setVerticalGroup(
-            jPanel39Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-
-        jPanel32.add(jPanel39);
-
-        jPanel40.setOpaque(false);
-        jPanel40.setPreferredSize(new java.awt.Dimension(350, 60));
-        jPanel40.setLayout(new java.awt.BorderLayout());
-
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel12.setText("Password");
-        jPanel40.add(jLabel12, java.awt.BorderLayout.NORTH);
-
-        jTextField6.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField6.setForeground(new java.awt.Color(0, 0, 0));
-        jPanel40.add(jTextField6, java.awt.BorderLayout.CENTER);
-
-        jPanel32.add(jPanel40);
-
-        jPanel47.setOpaque(false);
-        jPanel47.setPreferredSize(new java.awt.Dimension(350, 20));
-
-        javax.swing.GroupLayout jPanel47Layout = new javax.swing.GroupLayout(jPanel47);
-        jPanel47.setLayout(jPanel47Layout);
-        jPanel47Layout.setHorizontalGroup(
-            jPanel47Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 350, Short.MAX_VALUE)
-        );
-        jPanel47Layout.setVerticalGroup(
-            jPanel47Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-
-        jPanel32.add(jPanel47);
-
-        jPanel46.setOpaque(false);
-        jPanel46.setPreferredSize(new java.awt.Dimension(350, 60));
-        jPanel46.setLayout(new java.awt.BorderLayout());
-
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel13.setText("Confirm Password");
-        jPanel46.add(jLabel13, java.awt.BorderLayout.NORTH);
-
-        jTextField7.setBackground(new java.awt.Color(204, 204, 204));
-        jTextField7.setForeground(new java.awt.Color(0, 0, 0));
-        jPanel46.add(jTextField7, java.awt.BorderLayout.CENTER);
-
-        jPanel32.add(jPanel46);
-
-        jPanel41.setOpaque(false);
-        jPanel41.setPreferredSize(new java.awt.Dimension(350, 20));
-
-        javax.swing.GroupLayout jPanel41Layout = new javax.swing.GroupLayout(jPanel41);
-        jPanel41.setLayout(jPanel41Layout);
-        jPanel41Layout.setHorizontalGroup(
-            jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 350, Short.MAX_VALUE)
-        );
-        jPanel41Layout.setVerticalGroup(
-            jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-
-        jPanel32.add(jPanel41);
-
-        jPanel42.setOpaque(false);
-        jPanel42.setPreferredSize(new java.awt.Dimension(350, 50));
-        jPanel42.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
-
-        jCheckBox3.setBackground(new java.awt.Color(255, 255, 255));
-        jCheckBox3.setForeground(new java.awt.Color(102, 102, 102));
-        jCheckBox3.setText("Show password");
-        jPanel42.add(jCheckBox3);
-
-        jPanel32.add(jPanel42);
-
-        jPanel43.setOpaque(false);
-        jPanel43.setPreferredSize(new java.awt.Dimension(350, 40));
-        jPanel43.setLayout(new java.awt.BorderLayout());
-
-        jButton3.setBackground(new java.awt.Color(14, 38, 76));
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("SIGN UP");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
-            }
-        });
-        jPanel43.add(jButton3, java.awt.BorderLayout.CENTER);
-
-        jPanel32.add(jPanel43);
-
-        jPanel44.setOpaque(false);
-        jPanel44.setPreferredSize(new java.awt.Dimension(350, 20));
-
-        javax.swing.GroupLayout jPanel44Layout = new javax.swing.GroupLayout(jPanel44);
-        jPanel44.setLayout(jPanel44Layout);
-        jPanel44Layout.setHorizontalGroup(
-            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 350, Short.MAX_VALUE)
-        );
-        jPanel44Layout.setVerticalGroup(
-            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-
-        jPanel32.add(jPanel44);
-
-        jPanel30.setOpaque(false);
-        jPanel30.setPreferredSize(new java.awt.Dimension(350, 50));
-        jPanel30.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 3, 5));
-
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel6.setText("Already have an account?");
-        jPanel30.add(jLabel6);
-
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(0, 0, 0));
-        jButton4.setText("Sign Up");
-        jButton4.setAlignmentY(0.0F);
-        jButton4.setBorder(null);
-        jButton4.setContentAreaFilled(false);
-        jButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
-        jButton4.setIconTextGap(0);
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
-            }
-        });
-        jPanel30.add(jButton4);
-
-        jPanel32.add(jPanel30);
-
-        jScrollPane2.setViewportView(jPanel32);
-
-        SignUp.add(jScrollPane2, java.awt.BorderLayout.EAST);
-
-        jPanel17.setBackground(new java.awt.Color(14, 38, 76));
-
-        javax.swing.GroupLayout jPanel17Layout = new javax.swing.GroupLayout(jPanel17);
-        jPanel17.setLayout(jPanel17Layout);
-        jPanel17Layout.setHorizontalGroup(
-            jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        jPanel17Layout.setVerticalGroup(
-            jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 500, Short.MAX_VALUE)
-        );
-
-        SignUp.add(jPanel17, java.awt.BorderLayout.WEST);
-
-        parentPanel.add(SignUp, "card3");
-
         getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
 
         setSize(new java.awt.Dimension(814, 508));
@@ -566,37 +589,231 @@ public class Login_SignUP extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        parentPanel.removeAll();
-        parentPanel.add(SignUp);
-        parentPanel.repaint();
-        parentPanel.revalidate();
+        showCard("card3");
 
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        parentPanel.removeAll();
-        parentPanel.add(Login);
-        parentPanel.repaint();
-        parentPanel.revalidate();
+        showCard("card4");
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        LostAndFoundApp app = new LostAndFoundApp();
-        app.setVisible(true);
-        this.dispose();
+
+        String username = txtUsername_login.getText();
+        String password = new String(txtPassword_login.getPassword());
+
+        int key = 6;
+
+        if (username.isEmpty() && password.isEmpty()) {
+
+            JOptionPane.showMessageDialog(null, "Input Username & Password!", "Input Details!", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (username.isEmpty()) {
+
+            JOptionPane.showMessageDialog(null, "Input Username!", "Input Details!", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (password.isEmpty()) {
+
+            JOptionPane.showMessageDialog(null, "Input Password!", "Input Details!", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        File dbFile = new File(DB_FILE);
+        if (!dbFile.exists()) {
+            JOptionPane.showMessageDialog(null, "Account not Found!", "Not Found!", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        boolean found = false;
+
+        try (Scanner reader = new Scanner(dbFile, "UTF-8")) {
+
+            while (reader.hasNextLine()) {
+
+                String line = reader.nextLine();
+                String[] data = line.split(",", 2);
+
+                if (data.length < 2) {
+
+                    continue;
+
+                }
+
+                String userN = data[0].trim();
+                String encryptedPassword = data[1].trim();
+
+                String decryptedPassword = decryptedPassword(encryptedPassword, key);
+
+                if (username.equals(userN.trim()) && password.equals(decryptedPassword.trim())) {
+
+                    found = true;
+
+                    JOptionPane.showMessageDialog(null, "Logged in Successfully", "Success!", JOptionPane.INFORMATION_MESSAGE);
+
+                    LostAndFoundApp app = new LostAndFoundApp();
+                    app.setVisible(true);
+                    this.dispose();
+                    break;
+                }
+            }
+
+            if (!found) {
+
+                JOptionPane.showMessageDialog(null, "Account not Found!", "Not Found!", JOptionPane.WARNING_MESSAGE);
+
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error occurred!", "Error!", JOptionPane.ERROR_MESSAGE);
+        }
+
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    public static String decryptedPassword(String msg, int key) {
+
+        StringBuilder decrypted = new StringBuilder();
+
+        for (int i = 0; i < msg.length(); i++) {
+
+            char ch = msg.charAt(i);
+            decrypted.append((char) (ch - key));
+
+        }
+
+        return decrypted.toString();
+
+    }
+
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        parentPanel.removeAll();
-        parentPanel.add(Login);
-        parentPanel.repaint();
-        parentPanel.revalidate();
+
+        String username = txtUsername_signup.getText();
+        String password = new String(txtPassword_signup.getPassword());
+        String confirmPassword = new String(txtConfirmPassword_signup.getPassword());
+
+        //key para Encryption
+        int key = 6;
+
+        if (username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+
+            JOptionPane.showMessageDialog(null, "Fill all Text in Fields!", "Put Text", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (!password.equals(confirmPassword)) {
+
+            JOptionPane.showMessageDialog(null, "Password & Confirm password do not match!", "Match!", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (!username.matches("^[A-Z0-9].*")) {
+
+            JOptionPane.showMessageDialog(null, "Username must start with UPPERCASE!", "Invalid Username!", JOptionPane.WARNING_MESSAGE);
+            return;
+
+        }
+
+        if (password.length() < 6 || password.length() > 16) {
+
+            JOptionPane.showMessageDialog(null, "Password must be 6-16 characters!", "Invalid Password!", JOptionPane.WARNING_MESSAGE);
+            return;
+
+        }
+
+        try {
+
+            boolean found = false;
+
+            // read if nag exist na ang email ug username
+            try (Scanner reader = new Scanner(new File("database.txt"))) {
+
+                while (reader.hasNextLine()) {
+
+                    String line = reader.nextLine();
+                    String[] data = line.split(",");
+
+                    if (data.length < 2) {
+                        continue;
+                    }
+
+                    String userN = data[0];
+
+                    if (username.equals(userN)) {
+                        found = true;
+                        JOptionPane.showMessageDialog(null, "Username is Already Used!", "Already Used!", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+            } catch (Exception e) {
+
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, "Error occurred!", "", JOptionPane.ERROR_MESSAGE);
+
+            }
+
+            String encryptedMsg = encryptPassword(password, key);
+
+            FileWriter writer = new FileWriter("database.txt", true);
+            writer.write(username + "," + encryptedMsg);
+            writer.write(System.lineSeparator());
+            writer.close();
+
+            JOptionPane.showMessageDialog(null, "Successfully Registered!", "Sign Up", JOptionPane.INFORMATION_MESSAGE);
+
+            parentPanel.removeAll();
+            parentPanel.add(Login);
+            parentPanel.repaint();
+            parentPanel.revalidate();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+
+        }
+
+
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    public static String encryptPassword(String msg, int key) {
+
+        StringBuilder encrypted = new StringBuilder();
+
+        for (int i = 0; i < msg.length(); i++) {
+
+            char ch = msg.charAt(i);
+            encrypted.append((char) (ch + key));
+
+        }
+
+        return encrypted.toString();
+
+    }
+
+    private void CheckBox_loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CheckBox_loginActionPerformed
+        if (CheckBox_login.isSelected()) {
+            txtPassword_login.setEchoChar((char) 0);
+        } else {
+            txtPassword_login.setEchoChar('*');
+        }
+    }//GEN-LAST:event_CheckBox_loginActionPerformed
+
+    private void checkbox_signupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkbox_signupActionPerformed
+        if (checkbox_signup.isSelected()) {
+            txtPassword_signup.setEchoChar((char) 0);
+            txtConfirmPassword_signup.setEchoChar((char) 0);
+        } else {
+            txtPassword_signup.setEchoChar('*');
+            txtConfirmPassword_signup.setEchoChar('*');
+        }
+    }//GEN-LAST:event_checkbox_signupActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
+
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
@@ -619,14 +836,14 @@ public class Login_SignUP extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JCheckBox CheckBox_login;
     private javax.swing.JPanel Login;
     private javax.swing.JPanel SignUp;
+    private javax.swing.JCheckBox checkbox_signup;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JCheckBox jCheckBox3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -642,8 +859,6 @@ public class Login_SignUP extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
-    private javax.swing.JPanel jPanel14;
-    private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel28;
@@ -671,11 +886,11 @@ public class Login_SignUP extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
-    private javax.swing.JTextField jTextField7;
     private javax.swing.JPanel parentPanel;
+    private javax.swing.JPasswordField txtConfirmPassword_signup;
+    private javax.swing.JPasswordField txtPassword_login;
+    private javax.swing.JPasswordField txtPassword_signup;
+    private javax.swing.JTextField txtUsername_login;
+    private javax.swing.JTextField txtUsername_signup;
     // End of variables declaration//GEN-END:variables
 }

@@ -95,6 +95,9 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         searchBarTxt = new javax.swing.JTextField();
         searchBtn = new javax.swing.JButton();
+        jPanel37 = new javax.swing.JPanel();
+        jLabel24 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
         jPanel28 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         jPanel30 = new javax.swing.JPanel();
@@ -587,6 +590,23 @@ public class LostAndFoundApp extends javax.swing.JFrame {
 
         recordPage.add(jPanel27);
 
+        jPanel37.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel37.setOpaque(false);
+        jPanel37.setPreferredSize(new java.awt.Dimension(590, 30));
+        jPanel37.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+
+        jLabel24.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel24.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel24.setText("Sort by:");
+        jPanel37.add(jLabel24);
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Default (by ID)", "Item Name (A-Z)", "Date Found (Oldest first)", "Date Found (Newest first)", "Status" }));
+        jComboBox1.setToolTipText("");
+        jComboBox1.setPreferredSize(new java.awt.Dimension(400, 30));
+        jPanel37.add(jComboBox1);
+
+        recordPage.add(jPanel37);
+
         jPanel28.setBackground(new java.awt.Color(204, 204, 204));
         jPanel28.setOpaque(false);
         jPanel28.setPreferredSize(new java.awt.Dimension(590, 20));
@@ -600,7 +620,7 @@ public class LostAndFoundApp extends javax.swing.JFrame {
 
         recordPage.add(jPanel28);
 
-        jPanel30.setPreferredSize(new java.awt.Dimension(590, 175));
+        jPanel30.setPreferredSize(new java.awt.Dimension(590, 140));
         jPanel30.setLayout(new java.awt.BorderLayout());
 
         jScrollPane1.setBackground(new java.awt.Color(230, 230, 230));
@@ -1039,6 +1059,7 @@ public class LostAndFoundApp extends javax.swing.JFrame {
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -1054,6 +1075,7 @@ public class LostAndFoundApp extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -1091,6 +1113,7 @@ public class LostAndFoundApp extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel34;
     private javax.swing.JPanel jPanel35;
     private javax.swing.JPanel jPanel36;
+    private javax.swing.JPanel jPanel37;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
