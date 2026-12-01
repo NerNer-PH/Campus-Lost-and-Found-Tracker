@@ -139,6 +139,70 @@ public class RecordLinkedList {
         return result;
     }
 
+    //SORT (Insertion Sort on a linked list)
+    private void insertionSort(java.util.Comparator<Node> cmp) {
+        Node sorted = null;   // head of the sorted list
+        Node tail = null;     // last node of the sorted list
+        Node current = head;
+
+        while (current != null) {
+            Node next = current.next;
+            current.next = null;
+
+            if (sorted == null) {
+                sorted = current;
+                tail = current;
+            } else if (cmp.compare(current, tail) >= 0) {
+                // already in order: just append (fast path for nearly-sorted data)
+                tail.next = current;
+                tail = current;
+            } else if (cmp.compare(current, sorted) < 0) {
+                // smaller than everything: insert at the front
+                current.next = sorted;
+                sorted = current;
+            } else {
+                // find the correct spot in the middle
+                Node temp = sorted;
+                while (temp.next != null && cmp.compare(temp.next, current) <= 0) {
+                    temp = temp.next;
+                }
+                current.next = temp.next;
+                temp.next = current;
+            }
+            current = next;
+        }
+        head = sorted;
+    }
+
+    void sortById() {
+        insertionSort((a, b) -> Integer.compare(a.id, b.id));
+    }
+
+    void sortByItemName() {
+        insertionSort((a, b) -> a.itemName.compareToIgnoreCase(b.itemName));
+    }
+
+    void sortByStatus() {
+        insertionSort((a, b) -> a.status.compareToIgnoreCase(b.status));
+    }
+
+    void sortByDate(boolean oldestFirst) {
+        insertionSort((a, b) -> {
+            int result = parseDate(a.date).compareTo(parseDate(b.date));
+            return oldestFirst ? result : -result;
+        });
+    }
+
+    // Dates are stored as MM-dd-yyyy text, so they must be parsed to sort correctly
+    private static java.time.LocalDate parseDate(String d) {
+        try {
+            return java.time.LocalDate.parse(d,
+                    java.time.format.DateTimeFormatter.ofPattern("MM-dd-uuuu"));
+        } catch (java.time.format.DateTimeParseException e) {
+            return java.time.LocalDate.MAX;   // bad dates go to the end
+        }
+    }
+
     private static boolean containsIgnoreCase(String text, String key) {
         int n = text.length();
         int m = key.length();

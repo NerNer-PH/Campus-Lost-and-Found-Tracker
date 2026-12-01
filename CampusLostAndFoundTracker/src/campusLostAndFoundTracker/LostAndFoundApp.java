@@ -22,6 +22,17 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         setupLogic();
         setTitle("NBSC Lost & Found Tracker");
     }
+    
+    String currentUser;
+
+    public LostAndFoundApp(String username) {
+        this();
+
+        this.currentUser = username;
+
+        lblUsername.setText(username);
+
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -40,6 +51,8 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         jPanel31 = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
+        jPanel38 = new javax.swing.JPanel();
+        AccountBtn = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
@@ -107,6 +120,17 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         claimedBtn = new javax.swing.JButton();
         unclaimedBtn = new javax.swing.JButton();
         removeBtn = new javax.swing.JButton();
+        accountPage = new javax.swing.JPanel();
+        jPanel39 = new javax.swing.JPanel();
+        jLabel23 = new javax.swing.JLabel();
+        jPanel40 = new javax.swing.JPanel();
+        jPanel42 = new javax.swing.JPanel();
+        jPanel41 = new javax.swing.JPanel();
+        jLabel25 = new javax.swing.JLabel();
+        jPanel43 = new javax.swing.JPanel();
+        lblUsername = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        jPanel44 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel34 = new javax.swing.JPanel();
         jPanel36 = new javax.swing.JPanel();
@@ -178,6 +202,23 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         jPanel35.add(jLabel20);
 
         jPanel5.add(jPanel35);
+
+        jPanel38.setOpaque(false);
+        jPanel38.setPreferredSize(new java.awt.Dimension(50, 50));
+        jPanel38.setLayout(new java.awt.BorderLayout());
+
+        AccountBtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/campusLostAndFoundTracker/icons/icons8-account-40.png"))); // NOI18N
+        AccountBtn.setBorderPainted(false);
+        AccountBtn.setContentAreaFilled(false);
+        AccountBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        AccountBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AccountBtnActionPerformed(evt);
+            }
+        });
+        jPanel38.add(AccountBtn, java.awt.BorderLayout.CENTER);
+
+        jPanel5.add(jPanel38);
 
         getContentPane().add(jPanel5, java.awt.BorderLayout.NORTH);
 
@@ -600,6 +641,8 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         jLabel24.setText("Sort by:");
         jPanel37.add(jLabel24);
 
+        jComboBox1.setBackground(new java.awt.Color(204, 204, 204));
+        jComboBox1.setForeground(new java.awt.Color(0, 0, 0));
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Default (by ID)", "Item Name (A-Z)", "Date Found (Oldest first)", "Date Found (Newest first)", "Status" }));
         jComboBox1.setToolTipText("");
         jComboBox1.setPreferredSize(new java.awt.Dimension(400, 30));
@@ -707,6 +750,89 @@ public class LostAndFoundApp extends javax.swing.JFrame {
 
         parentPanel.add(recordPage, "card2");
 
+        accountPage.setBackground(new java.awt.Color(230, 230, 230));
+
+        jPanel39.setOpaque(false);
+        jPanel39.setPreferredSize(new java.awt.Dimension(590, 40));
+        jPanel39.setLayout(new java.awt.BorderLayout());
+
+        jLabel23.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        jLabel23.setForeground(new java.awt.Color(1, 11, 28));
+        jLabel23.setText("Account Page");
+        jPanel39.add(jLabel23, java.awt.BorderLayout.CENTER);
+
+        accountPage.add(jPanel39);
+
+        jPanel40.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel40.setPreferredSize(new java.awt.Dimension(590, 150));
+        jPanel40.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+
+        jPanel42.setOpaque(false);
+        jPanel42.setPreferredSize(new java.awt.Dimension(10, 150));
+
+        javax.swing.GroupLayout jPanel42Layout = new javax.swing.GroupLayout(jPanel42);
+        jPanel42.setLayout(jPanel42Layout);
+        jPanel42Layout.setHorizontalGroup(
+            jPanel42Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+        jPanel42Layout.setVerticalGroup(
+            jPanel42Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 150, Short.MAX_VALUE)
+        );
+
+        jPanel40.add(jPanel42);
+
+        jPanel41.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel41.setOpaque(false);
+        jPanel41.setPreferredSize(new java.awt.Dimension(100, 150));
+        jPanel41.setLayout(new java.awt.BorderLayout());
+
+        jLabel25.setIcon(new javax.swing.ImageIcon(getClass().getResource("/campusLostAndFoundTracker/icons/icons8-account-100 - Copy.png"))); // NOI18N
+        jPanel41.add(jLabel25, java.awt.BorderLayout.CENTER);
+
+        jPanel40.add(jPanel41);
+
+        jPanel43.setOpaque(false);
+        jPanel43.setLayout(new java.awt.BorderLayout());
+
+        lblUsername.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblUsername.setForeground(new java.awt.Color(0, 0, 0));
+        lblUsername.setText("USERNAME");
+        jPanel43.add(lblUsername, java.awt.BorderLayout.NORTH);
+
+        jButton2.setBackground(new java.awt.Color(14, 38, 76));
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jButton2.setText("LOGOUT");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        jPanel43.add(jButton2, java.awt.BorderLayout.SOUTH);
+
+        jPanel44.setOpaque(false);
+        jPanel44.setPreferredSize(new java.awt.Dimension(100, 10));
+
+        javax.swing.GroupLayout jPanel44Layout = new javax.swing.GroupLayout(jPanel44);
+        jPanel44.setLayout(jPanel44Layout);
+        jPanel44Layout.setHorizontalGroup(
+            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        jPanel44Layout.setVerticalGroup(
+            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+
+        jPanel43.add(jPanel44, java.awt.BorderLayout.CENTER);
+
+        jPanel40.add(jPanel43);
+
+        accountPage.add(jPanel40);
+
+        parentPanel.add(accountPage, "card5");
+
         getContentPane().add(parentPanel, java.awt.BorderLayout.EAST);
 
         jPanel3.setBackground(new java.awt.Color(14, 38, 76));
@@ -755,6 +881,7 @@ public class LostAndFoundApp extends javax.swing.JFrame {
 
         table.setDefaultEditor(Object.class, null);
         table.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jComboBox1.addActionListener(e -> refreshTable());
 
         searchBarTxt.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) {
@@ -818,8 +945,35 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         return getRealText(searchBarTxt);
     }
 
+    //for SORTING (uses Insertion Sort in RecordLinkedList)
+    private void sortRecords() {
+        String choice = (String) jComboBox1.getSelectedItem();
+        if (choice == null) {
+            choice = "";
+        }
+        switch (choice) {
+            case "Item Name (A-Z)":
+                records.sortByItemName();
+                break;
+            case "Date Found (Oldest first)":
+                records.sortByDate(true);
+                break;
+            case "Date Found (Newest first)":
+                records.sortByDate(false);
+                break;
+            case "Status":
+                records.sortByStatus();
+                break;
+            default:
+                records.sortById();
+                break;
+        }
+    }
+
     //for REFRESH
     private void refreshTable() {
+
+        sortRecords();
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
 
@@ -1015,6 +1169,24 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         removeSelectedRecord();
     }//GEN-LAST:event_removeBtnActionPerformed
 
+    private void AccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountBtnActionPerformed
+        parentPanel.removeAll();
+        parentPanel.add(accountPage);
+        parentPanel.repaint();
+        parentPanel.revalidate();
+    }//GEN-LAST:event_AccountBtnActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        int choiceYandN = JOptionPane.showConfirmDialog(null, "Are you sure you want to Logout?", "Logout", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
+        if (choiceYandN == JOptionPane.YES_OPTION) {
+
+            Login_SignUP app = new Login_SignUP();
+            app.setVisible(true);
+            this.dispose();
+
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
     private boolean isValidDate(String d) {
 
         try {
@@ -1051,11 +1223,14 @@ public class LostAndFoundApp extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AccountBtn;
+    private javax.swing.JPanel accountPage;
     private javax.swing.JButton claimedBtn;
     private javax.swing.JPanel dashboardPage;
     private javax.swing.JTextField dateFoundTxt;
     private javax.swing.JTextField itemNameTxt;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
@@ -1075,7 +1250,9 @@ public class LostAndFoundApp extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -1114,13 +1291,21 @@ public class LostAndFoundApp extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel35;
     private javax.swing.JPanel jPanel36;
     private javax.swing.JPanel jPanel37;
+    private javax.swing.JPanel jPanel38;
+    private javax.swing.JPanel jPanel39;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel40;
+    private javax.swing.JPanel jPanel41;
+    private javax.swing.JPanel jPanel42;
+    private javax.swing.JPanel jPanel43;
+    private javax.swing.JPanel jPanel44;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblUsername;
     private javax.swing.JTextField locationFoundTxt;
     private javax.swing.JPanel parentPanel;
     private javax.swing.JPanel recordPage;

@@ -652,7 +652,7 @@ public class Login_SignUP extends javax.swing.JFrame {
 
                     JOptionPane.showMessageDialog(null, "Logged in Successfully", "Success!", JOptionPane.INFORMATION_MESSAGE);
 
-                    LostAndFoundApp app = new LostAndFoundApp();
+                    LostAndFoundApp app = new LostAndFoundApp(userN.trim());
                     app.setVisible(true);
                     this.dispose();
                     break;
