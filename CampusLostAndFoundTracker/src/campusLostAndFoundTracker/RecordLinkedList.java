@@ -141,8 +141,8 @@ public class RecordLinkedList {
 
     //SORT (Insertion Sort on a linked list)
     private void insertionSort(java.util.Comparator<Node> cmp) {
-        Node sorted = null;   // head of the sorted list
-        Node tail = null;     // last node of the sorted list
+        Node sorted = null;
+        Node tail = null;
         Node current = head;
 
         while (current != null) {
@@ -153,15 +153,15 @@ public class RecordLinkedList {
                 sorted = current;
                 tail = current;
             } else if (cmp.compare(current, tail) >= 0) {
-                // already in order: just append (fast path for nearly-sorted data)
+
                 tail.next = current;
                 tail = current;
             } else if (cmp.compare(current, sorted) < 0) {
-                // smaller than everything: insert at the front
+
                 current.next = sorted;
                 sorted = current;
             } else {
-                // find the correct spot in the middle
+
                 Node temp = sorted;
                 while (temp.next != null && cmp.compare(temp.next, current) <= 0) {
                     temp = temp.next;
@@ -203,6 +203,7 @@ public class RecordLinkedList {
         }
     }
 
+    //Ignore Case
     private static boolean containsIgnoreCase(String text, String key) {
         int n = text.length();
         int m = key.length();

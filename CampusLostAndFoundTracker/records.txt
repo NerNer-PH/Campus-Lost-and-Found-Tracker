@@ -1,7 +1,7 @@
 7|Phone|SC Building|11-10-2026|Unclaimed|-
 8|Charger|Guard House|11-30-2026|Unclaimed|-
 9|Purse|Sc Building|12-01-2026|Unclaimed|-
-10|Pencil|Sc Buidling|11-26-2026|Unclaimed|-
-11|Phone (IPhone)|SC Building|11-28-2026|Unclaimed|-
+11|Phone (IPhone)|SC Building|11-28-2026|Claimed|Reigner John Flores
 12|apple|swc|12-01-2026|Unclaimed|-
 13|pencil|room 206|04-18-2004|Unclaimed|-
+14|Phone|Canteen|12-08-2026|Unclaimed|-

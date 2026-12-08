@@ -1219,7 +1219,7 @@ public class LostAndFoundApp extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new LostAndFoundApp().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Login_SignUP().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
